@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        /* Custom CSS */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #2c3e50;
+            --bg-gradient: linear-gradient(135deg, #28a745 0%, #218838 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-gradient) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #f8f9fa !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Portfolio Section */
+        .portfolio-section {
+            padding: 4rem 0;
+            background-color: #f8f9fa;
+            transition: background-color 0.5s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .project-title:hover {
+            color: var(--secondary-color);
+        }
+
+        .project-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            background: var(--bg-gradient);
+            border: none;
+            border-radius: 25px;
+            padding: 0.7rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal Enhancements */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+
+        .modal-header {
+            background: var(--bg-gradient);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-person-circle me-2"></i>MyPortfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Welcome to My Portfolio</h1>
+            <p class="lead">Full Stack Developer | Creative Problem Solver | Tech Enthusiast</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="row">
+                <!-- Project 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src="c:\Users\gabri\Downloads\Razer.jpg" alt="SRS Project" class="project-image">
+                        <div class="card-body">
+                            <h3 class="project-title" onclick="changeBackground('#e8f4f8')">SRS Project</h3>
+                            <p class="project-description">Automatic Code Checking – CodeChum provides real-time feedback by instantly evaluating student submissions, making learning more interactive and engaging. Student Performance Monitoring – Educators can track students' progress through insightful dashboards, ensuring personalized support for every learner..</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project1Modal">
+                                <i class="bi bi-eye me-2"></i>View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src="c:\Users\gabri\Downloads\Razer.jpg" alt="CodeChum Certificate" class="project-image">
+                        <div class="card-body">
+                            <h3 class="project-title" onclick="changeBackground('#fdf2f2')">CodeChum Certificate</h3>
+                            <p class="project-description">Automatic Code Checking – CodeChum provides real-time feedback by instantly evaluating student submissions, making learning more interactive and engaging. Student Performance Monitoring – Educators can track students' progress through insightful dashboards, ensuring personalized support for every learner.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project2Modal">
+                                <i class="bi bi-eye me-2"></i>View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src= "c:\Users\gabri\Downloads\Razer.jpg" alt="Grow A Garden" class="project-image">
+                        <div class="card-body">
+                            <h3 class="project-title" onclick="changeBackground('#f0f9f0')">Grow A Garden</h3>
+                            <p class="project-description">"Grow a Garden" is a popular Roblox game where players cultivate virtual land by planting, growing, and harvesting crops. The game is a farming and idle simulator, similar to Farmville, where players earn in-game currency (Sheckles) by selling their produce. The game is known for allowing players to progress even when offline.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project3Modal">
+                                <i class="bi bi-eye me-2"></i>View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modals -->
+    <!-- Project 1 Modal -->
+    <div class="modal fade" id="project1Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">SRS Project - Detailed Overview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="c:\Users\gabri\Downloads\mJvpV2M - Imgur.jpg" alt="SRS Project" class="img-fluid mb-3 rounded">
+                    <h6><strong>Project Description:</strong></h6>
+                    <p>This SRS project is a group project last semester in the course of Softeng1. As you can see in the image at the end of our course we manage to create a UI about our topic which is a CMS or a Complaint Management System here in De Lasalle Lipa. </p>
+                    
+                    <h6><strong>Key Features Used:</strong></h6>
+                    <ul>
+                        <li>Loading Page</li>
+                        <li>Home</li>
+                        <li>Trending</li>
+                        <li>Submit</li>
+                        <li>Notifications</li>
+                        <li>Settings</li>
+                    </ul>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 2 Modal -->
+    <div class="modal fade" id="project2Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">CodeChum Certificate - Detailed Overview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="c:\Users\gabri\Downloads\CHFz1KX - Imgur.png" alt = "CodeChum Certificate" class="img-fluid mb-3 rounded">
+                    <h6><strong>Project Description:</strong></h6>
+                    <p>In this project, I got a certification in CodeChum last year in the course Object Oriented Programming. I obtain this certificate by finishing all the task that are provided in this program. I put this as one of my project in my portfolio because I can present it in my resume in the near future.</p>
+                    
+                    <h6><strong>Accomplish Tasks:</strong></h6>
+                    <ul>
+                        <li>Class</li>
+                        <li>Methods</li>
+                        <li>Constructors</li>
+                        <li>Access Specifiers</li>
+                        <li>Encapsulation</li>
+                        <li>Inheritance</li>
+                        <li>Abstract Class</li>
+                        <li>Interface</li>
+                        <li>Polymorphism</li>
+                    </ul>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 3 Modal -->
+    <div class="modal fade" id="project3Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Grow A Garden Dashboard - Detailed Overview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="c:\Users\gabri\Downloads\NEIK0PV - Imgur.jpg" alt="Grow A Garden" class="img-fluid mb-3 rounded">
+                    <h6><strong>Project Description:</strong></h6>
+                    <p>This image is from my personal "Grow A Garden account". I consider this as my game project because it takes days to have this kind of plant with many mutaions. If you sell it it will cost 73 thrillion Sheckles.</p>
+                    
+                    <h6><strong>Mutations Obtained:</strong></h6>
+                    <ul>
+                        <li>Rainbow</li>
+                        <li>Radioactive</li>
+                        <li>Celestial</li>
+                        <li>Windstruck</li>
+                        <li>Frozen</li>
+                        <li>Schoked</li>
+                        <li>Bloodlit</li>
+                        <li>Moonlit</li>
+                        <li>Aurora</li>
+                        <li>Tempestous</li>
+                        <li>Ceramic</li>
+                        <li>Acidic</li>
+                        <li>Void</li>
+                        <li>FriendBound</li>
+                        <li>AncientAmber</li>
+                    </ul>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Tell me about your project or inquiry..." ></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-send me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p>&copy; 2026 MyPortfolio. All rights reserved. Built with Bootstrap & Love.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="bi bi-github"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+     
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        
+        // Change background color of the project section when a project card is clicked
+        const cards = document.querySelectorAll('.project-card');
+        const projectSection = document.getElementById('portfolio');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const colors = ['#e3f2fd', '#fff3cd', '#e6ffe6', '#f8d7da', '#F53B18', '#18AFF5', '#BDD1B2','#D2EDC2', '#CEE1F0' ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                projectSection.style.backgroundColor = color;
+            });
+        });
+
+        // Contact Form Alert Function
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Display alert with form information
+            alert(`Thank you for your message, ${firstName} ${lastName}!\n\nWe'll get back to you at ${email} as soon as possible.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Background Color Change Function for Project Titles
+        function changeBackground(color) {
+            const portfolioSection = document.getElementById('portfolio');
+            portfolioSection.style.backgroundColor = color;
+            
+            // Add a subtle animation effect
+            portfolioSection.style.transform = 'scale(1.001)';
+            setTimeout(() => {
+                portfolioSection.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70; // Account for fixed navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(44, 62, 80, 0.95)';
+            } else {
+                navbar.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            }
+        });
+
+        // Add fade-in animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.project-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initialize cards as invisible
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll(); // Run once on load
+    </script>
+</body>
+</html>
+
